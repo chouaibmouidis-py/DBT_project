@@ -2,7 +2,6 @@
 -- Rebuilds dev.snapshots.job_postings_snapshot at DAILY grain from staging's
 -- full scrape log, then `dbt snapshot` takes over as if it had run all along.
 -- Paste into the Databricks SQL editor and run once.
--- (How it works, line by line = the advanced-snapshots supporter deep-dive.)
 
 CREATE OR REPLACE TABLE dev.snapshots.job_postings_snapshot AS
 WITH deduped AS (

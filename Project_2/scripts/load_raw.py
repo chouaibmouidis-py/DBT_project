@@ -4,8 +4,8 @@
 # MAGIC Downloads the dataset from GitHub **directly into a Unity Catalog Volume**
 # MAGIC (no local files, no drag-and-drop), then lands it as bronze tables.
 # MAGIC
-# MAGIC First time (To the Cloud): import this notebook (Workspace → Import → URL) and **Run all**.
-# MAGIC Every night after (4.01): Task 1 of the Databricks Job, pulled from `scripts/load_raw.py` in your repo.
+# MAGIC Initial setup: import this notebook (Workspace → Import → URL) and **Run all**.
+# MAGIC Scheduled runs: use `scripts/load_raw.py` as the ingestion task of the Databricks Job.
 # MAGIC Safe to rerun: files already in the Volume are skipped, the raw tables are re-landed.
 
 # COMMAND ----------

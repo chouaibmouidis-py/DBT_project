@@ -1,1 +1,40 @@
 .DS_Store
+
+# macOS / iCloud synchronization artifacts
+._*
+*.icloud
+* 2.*
+
+# Local Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Local credentials and environment files
+.env
+.env.*
+!.env.example
+.dbt/
+.user.yml
+.user *.yml
+
+# Regenerable dbt outputs and execution logs
+target/
+dbt_packages/
+logs/
+*.log
+
+# Local datasets and warehouses; release assets are downloaded separately
+/Project_1/data/
+/Project_2/data/
+*.duckdb
+*.duckdb.wal
+
+# Local assistant instructions and conversation history
+[Aa][Gg][Ee][Nn][Tt].[Mm][Dd]
+[Aa][Gg][Ee][Nn][Tt][Ss].[Mm][Dd]
+.aider*
+.codex/
+.claude/

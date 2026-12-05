@@ -3,9 +3,8 @@ models:
     description: >
       One row per posting per scrape day; a job re-scraped across days keeps every row
       (the snapshot depends on them; fct_job_postings dedupes to one row per job).
-      685,695 rows after two cuts: the door-drop (151,147 scraper-flagged error rows —
-      staging's first cleanup, 3.03.3) and the test-earned null-id cut (6,255 id-less
-      incident-window postings, 3.09.4).
+      The documented dataset contains 685,695 rows after excluding 151,147
+      scraper-flagged error rows and 6,255 postings without a job identifier.
     columns:
       - name: job_id
         description: >
@@ -37,8 +36,8 @@ models:
         description: >
           As scraped; 12,252 nulls stay null (documented, not fixed). 17 distinct values in
           the wild, including combos like 'Full-time and Part-time' (25,242 rows), so the naive
-          four-value test below fails 28,776 rows by design: the 3.09.2 finding, kept visible at
-          warn severity instead of silently "fixed".
+          four-value test below flags 28,776 rows in the documented dataset. These
+          differences remain visible at warning severity without rewriting source values.
         data_tests:
           - accepted_values:
               arguments:
@@ -49,9 +48,8 @@ models:
         description: True when the posting is flagged remote.
       - name: job_posted_at
         description: >
-          Raw relative posted time ('10 hours ago'), kept unparsed — search_date carries the
-          course's time axis (~95% of rows are scraped within a day of posting); parsing this
-          precisely is a supporter exercise.
+          Raw relative posted time ('10 hours ago'), retained without parsing.
+          search_date records the scrape day; it is not an exact publication timestamp.
       - name: job_salary
         description: Raw salary text retained alongside parsed salary measures.
       - name: salary_min
@@ -97,9 +95,8 @@ models:
     columns:
       - name: job_id
         description: >
-          Every row's parent exists in stg_job_postings; the course export's join guarantees
-          it, so the relationships test passes by construction. Same assertion the datanerd
-          pipeline runs nightly in production, where integrity is a real risk.
+          Posting identifier used to link skill observations to stg_job_postings.
+          The relationships test checks that each identifier exists in that model.
         data_tests:
           - not_null
           - relationships:

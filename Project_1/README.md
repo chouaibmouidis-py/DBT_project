@@ -10,7 +10,7 @@ A public dbt and DuckDB pipeline that transforms real job-posting data and autom
 - Publishes the finished warehouse as a public GitHub Release — no credentials required
 - Runs automatically through GitHub Actions on every push to `master` and every Monday
 
-> **Pipeline v1** is designed to be free and easy to run locally, using DuckDB as the warehouse and GitHub Actions for scheduling. [Version 2](../Project_2/) rebuilds the pipeline as a production-grade solution on Databricks.
+> **Pipeline v1** runs locally with DuckDB as the warehouse and uses GitHub Actions for scheduling. [Version 2](../Project_2/) extends the pipeline on Databricks with incremental models and SCD2 history.
 
 | What I Built | How I Implemented It | Where to Look |
 | --- | --- | --- |

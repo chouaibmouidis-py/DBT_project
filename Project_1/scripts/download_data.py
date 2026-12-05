@@ -1,15 +1,11 @@
-"""Download the course dataset (raw job postings + skills) into data/raw/.
+"""Download raw job-posting and skill Parquet files into data/raw/.
 
-Students: run this ONCE, from your repo root (the folder with pyproject.toml):
+Run from Project_1, the directory containing this project's pyproject.toml:
 
-    mkdir -p scripts
-    curl -sL -o scripts/download_data.py https://raw.githubusercontent.com/chouaibmouidis-py/DBT_project/blob/master/scripts/download_data.py
-    python scripts/download_data.py
+    uv run python scripts/download_data.py
 
-Run it FROM THE REPO ROOT, not from inside scripts/ — files land in data/raw/
-relative to wherever you run it (~85MB total). Re-running skips files you
-already have. If `python` isn't found, your environment isn't activated;
-`uv run scripts/download_data.py` always works.
+Files are downloaded from the repository's v1 dataset release. Existing files
+are skipped. The destination is relative to the current working directory.
 """
 
 import urllib.request

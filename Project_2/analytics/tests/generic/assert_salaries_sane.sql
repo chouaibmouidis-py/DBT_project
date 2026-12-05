@@ -10,7 +10,7 @@ SELECT
     salary_max,
     salary_period,
     salary_currency
-FROM dev.staging.stg_job_postings
+FROM {{ ref('stg_job_postings') }}
 WHERE salary_period = 'year'
     AND COALESCE(salary_min, salary_max) >= 1000000
     AND salary_currency = 'USD'
